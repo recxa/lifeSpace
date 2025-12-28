@@ -16,7 +16,7 @@
 // They don't manage their own window - that's BaseApplet's job.
 // ============================================================================
 
-abstract class BaseViz {
+static abstract class BaseViz {
 
   // ─────────────────────────────────────────────────────────────────────────
   // BOUNDS

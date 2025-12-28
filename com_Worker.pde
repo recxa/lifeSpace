@@ -9,7 +9,7 @@
 // Exposes volatile progress fields for UI to read.
 // ============================================================================
 
-class ComputeWorker extends Thread {
+static class ComputeWorker extends Thread {
 
   // ─────────────────────────────────────────────────────────────────────────
   // CONFIGURATION
@@ -341,7 +341,7 @@ class ComputeWorker extends Thread {
 /**
  * Snapshot of analysis stats for thread-safe UI display.
  */
-class StatsSnapshot {
+static class StatsSnapshot {
   long[] loopHist;
   long[] branchHist;
   TopEntry[] topBasins;
@@ -358,7 +358,7 @@ class StatsSnapshot {
 /**
  * Entry in a top-N list (label + value).
  */
-class TopEntry {
+static class TopEntry {
   String label;
   long value;
 
@@ -371,7 +371,7 @@ class TopEntry {
 /**
  * Simple growable int list with lastIndexOf.
  */
-class IntList {
+static class IntList {
   int[] data;
   int size;
 

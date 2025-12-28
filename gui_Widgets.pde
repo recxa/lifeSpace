@@ -16,7 +16,7 @@
 // SCROLL LIST
 // ─────────────────────────────────────────────────────────────────────────────
 
-class ScrollList {
+static class ScrollList {
   int x, y, w, h;
 
   ArrayList<String> labels = new ArrayList<String>();
@@ -119,7 +119,7 @@ class ScrollList {
 // BUTTON
 // ─────────────────────────────────────────────────────────────────────────────
 
-class Button {
+static class Button {
   int x, y, w, h;
   String label;
   boolean enabled = true;
@@ -166,7 +166,7 @@ class Button {
 // HISTOGRAM
 // ─────────────────────────────────────────────────────────────────────────────
 
-class Histogram {
+static class Histogram {
   int x, y, w, h;
   String title;
   String binLabel;
@@ -279,7 +279,7 @@ class Histogram {
 // TOP LIST (for basins/funnels display)
 // ─────────────────────────────────────────────────────────────────────────────
 
-class TopList {
+static class TopList {
   int x, y, w, h;
   String title;
   TopEntry[] entries;
@@ -349,7 +349,7 @@ class TopList {
 // NUMBER INPUT
 // ─────────────────────────────────────────────────────────────────────────────
 
-class NumberInput {
+static class NumberInput {
   int x, y, w, h;
   String label;
   int value;

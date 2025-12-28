@@ -10,7 +10,7 @@
 // This is the mathematical heart of lifeSpace.
 // ============================================================================
 
-class LifeEngine {
+static class LifeEngine {
 
   // ─────────────────────────────────────────────────────────────────────────
   // BOUNDARY MODES

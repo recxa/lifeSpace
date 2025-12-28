@@ -5,7 +5,7 @@
 // Can be embedded in windows or displayed standalone.
 // ============================================================================
 
-class GridViz extends BaseViz {
+static class GridViz extends BaseViz {
 
   // ─────────────────────────────────────────────────────────────────────────
   // STATE
