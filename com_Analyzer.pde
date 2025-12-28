@@ -82,7 +82,7 @@ static class GraphAnalyzer {
     IntBuffer succBuf = mbb.asIntBuffer();
 
     // Visitation state: 0=unvisited, 1=visiting, 2=done
-    byte[] color = new byte[N];
+    byte[] visited = new byte[N];
     int[] dist = new int[N];
 
     int LOOP_MAX = Config.LOOP_HIST_MAX;
@@ -91,7 +91,7 @@ static class GraphAnalyzer {
     // Process each state
     for (int start = 0; start < N; start++) {
       if (worker.stopRequested) break;
-      if (color[start] != 0) continue;
+      if (visited[start] != 0) continue;
 
       // Build path from this state
       IntList path = new IntList(256);
@@ -100,11 +100,11 @@ static class GraphAnalyzer {
       while (true) {
         if (worker.stopRequested) break;
 
-        byte c = color[v];
+        byte c = visited[v];
 
         if (c == 0) {
           // Unvisited: mark visiting and continue
-          color[v] = 1;
+          visited[v] = 1;
           path.add(v);
           v = succBuf.get(v);
           continue;
@@ -126,7 +126,7 @@ static class GraphAnalyzer {
           for (int i = cycleStart; i < path.size(); i++) {
             int node = path.get(i);
             dist[node] = 0;
-            color[node] = 2;
+            visited[node] = 2;
             worker.branchHist[0]++;
           }
 
@@ -136,7 +136,7 @@ static class GraphAnalyzer {
             int next = succBuf.get(node);
             int d = dist[next] + 1;
             dist[node] = d;
-            color[node] = 2;
+            visited[node] = 2;
 
             int b = Math.min(d, BRANCH_MAX);
             worker.branchHist[b]++;
@@ -163,7 +163,7 @@ static class GraphAnalyzer {
             int next = succBuf.get(node);
             int d = dist[next] + 1;
             dist[node] = d;
-            color[node] = 2;
+            visited[node] = 2;
 
             int b = Math.min(d, BRANCH_MAX);
             worker.branchHist[b]++;
