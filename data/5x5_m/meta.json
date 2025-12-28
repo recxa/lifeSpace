@@ -1,0 +1,17 @@
+{
+  "w": 5,
+  "h": 5,
+  "bits": 25,
+  "bounded": true,
+  "totalStates": 33554432,
+  "succFormat": "int32-big-endian",
+  "succBytes": 134217728,
+  "predOffsetsFormat": "int32-big-endian",
+  "predListsFormat": "int32-big-endian",
+  "terminalCount": 725,
+  "cyclesFound": 785,
+  "completedStates": 33554432,
+  "stoppedEarly": false,
+  "elapsedMs": 6024
+}
+

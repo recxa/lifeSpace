@@ -1,0 +1,17 @@
+# Binary data files (too large for GitHub)
+*.bin
+
+# Keep meta.json files (small, useful metadata)
+# !data/**/meta.json
+
+# Processing build artifacts
+application.linux*
+application.macos*
+application.windows*
+
+# macOS
+.DS_Store
+
+# IDE
+*.iml
+.idea/

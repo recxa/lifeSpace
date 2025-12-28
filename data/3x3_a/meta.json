@@ -1,0 +1,15 @@
+{
+  "w": 3,
+  "h": 3,
+  "bits": 9,
+  "bounded": true,
+  "totalStates": 512,
+  "succFormat": "int32-big-endian",
+  "succBytes": 2048,
+  "terminalCount": 12,
+  "cyclesFound": 13,
+  "completedStates": 512,
+  "stoppedEarly": false,
+  "elapsedMs": 12
+}
+
