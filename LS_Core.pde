@@ -49,9 +49,6 @@ static class Core {
     // Create default engine (bounded edges, 5x5)
     engine = new LifeEngine(5, 5, LifeEngine.MODE_BOUNDED);
 
-    // Launch the main dashboard
-    spawnWindow(new LaunchWindow());
-
     println("[Core] lifeSpace booted.");
   }
 

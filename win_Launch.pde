@@ -190,7 +190,8 @@ class LaunchWindow extends BaseApplet {
     btnExplorer.setBounds(lx + GAP, yy, lw - GAP * 2, 28);
     if (btnExplorer.draw(this, mx, my, clicked)) {
       if (worker != null && worker.runFolder != null) {
-        Core.spawnWindow(new ExplorerWindow(worker));
+        // Use factory method (inner classes need outer instance)
+        Core.spawnWindow(((lifeSpace)Core.app).createExplorerWindow(worker));
       }
     }
 

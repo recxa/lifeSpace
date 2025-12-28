@@ -1,12 +1,13 @@
 // ============================================================================
 // lifeSpace — Entry Point
 // ============================================================================
-// This file does ONE thing: boot the Core.
-// All logic lives elsewhere. Keep this file tiny.
+// This file boots Core and provides window factory methods.
+// (Processing inner classes need the outer sketch instance to instantiate)
 // ============================================================================
 
 void setup() {
   Core.boot(this);
+  Core.spawnWindow(createLaunchWindow());
 }
 
 void draw() {
@@ -27,4 +28,20 @@ void mouseReleased() {
 
 void mouseWheel(processing.event.MouseEvent event) {
   Core.onMouseWheel(event.getCount());
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// WINDOW FACTORIES (needed because inner classes require outer instance)
+// ─────────────────────────────────────────────────────────────────────────────
+
+LaunchWindow createLaunchWindow() {
+  return new LaunchWindow();
+}
+
+ExplorerWindow createExplorerWindow(ComputeWorker worker) {
+  return new ExplorerWindow(worker);
+}
+
+VizWindow createVizWindow(BaseViz viz) {
+  return new VizWindow(viz);
 }
