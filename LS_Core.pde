@@ -40,9 +40,8 @@ static class Core {
   static void boot(PApplet sketch) {
     app = sketch;
 
-    // Configure main sketch (hidden - we use custom windows)
-    app.size(1, 1);  // minimal size
-    app.surface.setVisible(false);
+    // Hide main sketch window - we use custom applet windows
+    app.getSurface().setVisible(false);
 
     // Initialize collections
     windows = new CopyOnWriteArrayList<BaseApplet>();

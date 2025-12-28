@@ -75,8 +75,8 @@ abstract class BaseApplet extends PApplet {
   public void setup() {
     // Attempt borderless (Processing 4+ on some platforms)
     // Note: true borderless requires platform-specific tricks
-    surface.setTitle(windowTitle());
-    surface.setResizable(false);
+    getSurface().setTitle(windowTitle());
+    getSurface().setResizable(false);
 
     // Cache fonts
     fontSmall  = createFont(Config.FONT_NAME, Config.FONT_SIZE_S);
@@ -91,7 +91,7 @@ abstract class BaseApplet extends PApplet {
     // Check for close request
     if (closeRequested) {
       Core.onWindowClosed(this);
-      surface.setVisible(false);
+      getSurface().setVisible(false);
       dispose();
       return;
     }
