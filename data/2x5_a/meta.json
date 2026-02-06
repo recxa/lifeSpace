@@ -1,0 +1,13 @@
+{
+  "w": 2,
+  "h": 5,
+  "bits": 10,
+  "mode": "bounded",
+  "totalStates": 1024,
+  "format": "int32-big-endian",
+  "terminalCount": 14,
+  "cyclesFound": 14,
+  "completedStates": 1024,
+  "stoppedEarly": false,
+  "elapsedMs": 19
+}

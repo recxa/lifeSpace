@@ -67,7 +67,7 @@ static class Config {
   // ─────────────────────────────────────────────────────────────────────────
   static final int LOOP_HIST_MAX    = 256;        // cycle length buckets
   static final int BRANCH_HIST_MAX  = 512;        // branch depth buckets
-  static final int TOP_LIST_SIZE    = 10;         // top N entries
+  static final int TOP_LIST_SIZE    = 100;        // top N entries
 
   // ─────────────────────────────────────────────────────────────────────────
   // PATHS

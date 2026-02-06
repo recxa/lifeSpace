@@ -81,6 +81,11 @@ static class GridViz extends BaseViz {
   // PUBLIC API
   // ─────────────────────────────────────────────────────────────────────────
 
+  void setBounds(int x, int y, int w, int h) {
+    super.setBounds(x, y, w, h);
+    computeCellSize();
+  }
+
   void setGridSize(int w, int h) {
     this.gridW = w;
     this.gridH = h;

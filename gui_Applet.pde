@@ -5,6 +5,7 @@
 // Provides:
 // - Borderless window setup
 // - Custom chrome (title bar with close/minimize/fullscreen)
+// - Draggable header
 // - Consistent styling
 // - Lifecycle hooks
 //
@@ -15,6 +16,10 @@
 // 4. Optionally override onMousePressed(), onKeyPressed(), etc.
 // ============================================================================
 
+import java.awt.Frame;
+import java.awt.Point;
+import java.awt.MouseInfo;
+
 abstract class BaseApplet extends PApplet {
 
   // ─────────────────────────────────────────────────────────────────────────
@@ -22,7 +27,9 @@ abstract class BaseApplet extends PApplet {
   // ─────────────────────────────────────────────────────────────────────────
   protected boolean closeRequested = false;
   protected boolean isDragging = false;
-  protected int dragOffsetX, dragOffsetY;
+  protected int dragStartX, dragStartY;       // mouse position when drag started
+  protected int windowStartX, windowStartY;   // window position when drag started
+  protected Frame frame;                       // underlying AWT frame
 
   // Cached fonts (created once per window)
   protected PFont fontSmall;
@@ -73,10 +80,35 @@ abstract class BaseApplet extends PApplet {
   }
 
   public void setup() {
-    // Attempt borderless (Processing 4+ on some platforms)
-    // Note: true borderless requires platform-specific tricks
+    // Make window borderless (undecorated)
     getSurface().setTitle(windowTitle());
     getSurface().setResizable(false);
+
+    // Get the underlying AWT frame for borderless + dragging
+    try {
+      // Processing 4: native is usually a Canvas, need to find parent Frame
+      Object nativeSurface = getSurface().getNative();
+      java.awt.Component comp = null;
+
+      if (nativeSurface instanceof java.awt.Component) {
+        comp = (java.awt.Component) nativeSurface;
+      }
+
+      // Walk up the component tree to find the Frame
+      while (comp != null && !(comp instanceof java.awt.Frame)) {
+        comp = comp.getParent();
+      }
+
+      if (comp instanceof java.awt.Frame) {
+        frame = (java.awt.Frame) comp;
+        frame.dispose();
+        frame.setUndecorated(true);
+        frame.setBackground(new java.awt.Color(Config.BG));
+        frame.setVisible(true);
+      }
+    } catch (Exception e) {
+      println("[BaseApplet] Could not make window borderless: " + e.getMessage());
+    }
 
     // Cache fonts
     fontSmall  = createFont(Config.FONT_NAME, Config.FONT_SIZE_S);
@@ -189,13 +221,17 @@ abstract class BaseApplet extends PApplet {
     }
     // TODO: Implement maximize/minimize when needed
 
-    // Dragging chrome area
+    // Dragging chrome area (not over buttons)
     if (mouseY < h && mouseX < minX) {
       isDragging = true;
-      // Note: Getting window position requires platform-specific code
-      // For now, dragging is a placeholder
-      dragOffsetX = mouseX;
-      dragOffsetY = mouseY;
+      // Store starting positions for drag calculation
+      Point mousePos = MouseInfo.getPointerInfo().getLocation();
+      dragStartX = mousePos.x;
+      dragStartY = mousePos.y;
+      if (frame != null) {
+        windowStartX = frame.getLocation().x;
+        windowStartY = frame.getLocation().y;
+      }
       return;
     }
 
@@ -214,9 +250,12 @@ abstract class BaseApplet extends PApplet {
   }
 
   public void mouseDragged() {
-    if (isDragging) {
-      // Placeholder: window dragging requires native calls
-      // Could use PSurface.setLocation() in Processing 4
+    if (isDragging && frame != null) {
+      // Calculate new window position based on mouse delta
+      Point mousePos = MouseInfo.getPointerInfo().getLocation();
+      int deltaX = mousePos.x - dragStartX;
+      int deltaY = mousePos.y - dragStartY;
+      frame.setLocation(windowStartX + deltaX, windowStartY + deltaY);
     }
   }
 

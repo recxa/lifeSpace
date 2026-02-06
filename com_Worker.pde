@@ -50,7 +50,10 @@ static class ComputeWorker extends Thread {
   int[] indegree;
   long[] loopHist;
   long[] branchHist;
-  TopEntry[] topBasins;
+  TopEntry[] topBasins;    // fixed points only, by basin size
+  TopEntry[] topCycles;    // cycles only, by basin size
+  TopEntry[] topLongest;   // cycles only, by cycle length
+  TopEntry[] topBranches;  // states by branch depth (distance to cycle)
   TopEntry[] topFunnels;
 
   // ─────────────────────────────────────────────────────────────────────────
@@ -84,7 +87,7 @@ static class ComputeWorker extends Thread {
    * Get a snapshot of current stats for UI display.
    */
   StatsSnapshot snapshot() {
-    return new StatsSnapshot(loopHist, branchHist, topBasins, topFunnels);
+    return new StatsSnapshot(loopHist, branchHist, topBasins, topCycles, topFunnels);
   }
 
   // ─────────────────────────────────────────────────────────────────────────
@@ -345,12 +348,14 @@ static class StatsSnapshot {
   long[] loopHist;
   long[] branchHist;
   TopEntry[] topBasins;
+  TopEntry[] topCycles;
   TopEntry[] topFunnels;
 
-  StatsSnapshot(long[] loop, long[] branch, TopEntry[] basins, TopEntry[] funnels) {
+  StatsSnapshot(long[] loop, long[] branch, TopEntry[] basins, TopEntry[] cycles, TopEntry[] funnels) {
     this.loopHist = loop;
     this.branchHist = branch;
     this.topBasins = basins;
+    this.topCycles = cycles;
     this.topFunnels = funnels;
   }
 }
